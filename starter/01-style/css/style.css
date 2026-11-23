@@ -13,6 +13,9 @@
     Ограничьте ширину: min(760px, calc(100% - 32px)).
     Затем выровняйте контейнер по центру через внешние отступы.
   */
+  max-width: min(760px, calc(100% - 32px));
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .page__header {
@@ -35,10 +38,14 @@
     Добавьте крупные внутренние отступы сверху и снизу.
     Сделайте светлый фон. Можно использовать var(--surface) или градиент.
   */
+  padding-top: 40px;
+  padding-bottom: 40px;
+  background: linear-gradient(to bottom, var(--surface), var(--surface-muted));
 }
 
 .article-hero__badge {
   /* Добавьте нижний внешний отступ. */
+  margin-bottom: 16px;
 }
 
 .article-hero__title {
@@ -46,6 +53,11 @@
     Сбросьте margin, ограничьте длину строки и оформите главный заголовок.
     Подсказка: font-size можно задать через clamp(52px, 10vw, 92px).
   */
+  margin-top: 0;
+  max-width: 60ch;
+  font-size: clamp(28px, 5vw, 48px);
+  line-height: 1.2;
+  color: var(--text-strong);
 }
 
 .article-hero__lead {
@@ -53,10 +65,16 @@
     Ограничьте ширину текста, добавьте верхний отступ,
     задайте var(--text-muted), размер и line-height.
   */
+  max-width: 60ch;
+  margin-top: 16px;
+  color: var(--text-muted);
+  font-size: 20px;
+  line-height: 1.5;
 }
 
 .article-hero__meta {
   /* Добавьте отступ сверху. */
+  margin-top: 16px;
 }
 
 .badge {
@@ -83,6 +101,16 @@
     Сделайте метки строчно-блочными. Добавьте отступы, рамку,
     скругление, фон и приглушённый цвет текста.
   */
+  display: inline-block;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: var(--surface-muted);
 }
 
 /* КОНТРОЛЬНАЯ ТОЧКА 2. Статья и компоненты */
