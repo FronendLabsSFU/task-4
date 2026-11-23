@@ -10,10 +10,10 @@
 
 .layout-container {
   /*
-    Ограничьте ширину: min(760px, calc(100% - 32px)).
+    Ограничьте ширину: min-(760px, calc(100% - 32px)).
     Затем выровняйте контейнер по центру через внешние отступы.
   */
-  max-width: min(760px, calc(100% - 32px));
+  width: min(760px, calc(100% - 32px));
   margin-left: auto;
   margin-right: auto;
 }
@@ -38,14 +38,16 @@
     Добавьте крупные внутренние отступы сверху и снизу.
     Сделайте светлый фон. Можно использовать var(--surface) или градиент.
   */
-  padding-top: 40px;
-  padding-bottom: 40px;
-  background: linear-gradient(to bottom, var(--surface), var(--surface-muted));
+  padding-top: 88px;
+  padding-bottom: 80px;
+  background:
+    radial-gradient(circle at 16% 0%, rgba(109, 71, 255, 0.12), transparent 26rem),
+    var(--surface);
 }
 
 .article-hero__badge {
   /* Добавьте нижний внешний отступ. */
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
 .article-hero__title {
@@ -53,11 +55,12 @@
     Сбросьте margin, ограничьте длину строки и оформите главный заголовок.
     Подсказка: font-size можно задать через clamp(52px, 10vw, 92px).
   */
-  margin-top: 0;
-  max-width: 60ch;
-  font-size: clamp(28px, 5vw, 48px);
-  line-height: 1.2;
-  color: var(--text-strong);
+  margin: 0;
+  max-width: 8em;
+  font-size: clamp(52px, 10vw, 92px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
 }
 
 .article-hero__lead {
@@ -65,16 +68,16 @@
     Ограничьте ширину текста, добавьте верхний отступ,
     задайте var(--text-muted), размер и line-height.
   */
-  max-width: 60ch;
-  margin-top: 16px;
+  max-width: 32em;
+  margin-top: 24px;
   color: var(--text-muted);
   font-size: 20px;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .article-hero__meta {
   /* Добавьте отступ сверху. */
-  margin-top: 16px;
+  margin-top: 28px;
 }
 
 .badge {
@@ -102,15 +105,13 @@
     скругление, фон и приглушённый цвет текста.
   */
   display: inline-block;
-  padding: 4px 8px;
-  border: 1px solid transparent;
+  margin-right: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
   border-radius: 999px;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--text-muted);
-  background: var(--surface-muted);
+  background: var(--surface);
+  font-size: 13px;
 }
 
 /* КОНТРОЛЬНАЯ ТОЧКА 2. Статья и компоненты */
@@ -125,10 +126,18 @@
 
 .article__intro {
   /* Оформите вводный абзац: размер 20–24px, жирность и line-height. */
+  margin-top: 0;
+  margin-bottom: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.5;
 }
 
 .article__intro::first-letter {
   /* Увеличьте первую букву и задайте цвет var(--accent). */
+  color: var(--accent);
+  font-size: 1.35em;
+  font-weight: 800;
 }
 
 .article__section {
@@ -151,6 +160,11 @@
     Скройте выходящее содержимое, добавьте border, border-radius,
     фон и лёгкую тень.
   */
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: 0 18px 40px rgba(32, 35, 49, 0.08);
 }
 
 .article-cover__image {
@@ -158,18 +172,39 @@
     Сделайте изображение блочным, шириной 100%.
     Ограничьте высоту и сохраните пропорции через object-fit.
   */
+  display: block;
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
 }
 
 .article-cover__caption {
   /* Добавьте padding, верхнюю границу и приглушённый текст. */
+  padding-top: 14px;
+  padding-right: 18px;
+  padding-bottom: 16px;
+  padding-left: 18px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 14px;
 }
 
 .article-section__title {
   /* Сбросьте верхний margin и оформите заголовок раздела. */
+  margin-top: 0;
+  margin-bottom: 14px;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
 }
 
 .article-section__text {
   /* Сбросьте margin, задайте цвет, размер 18px и line-height. */
+  margin: 0;
+  color: var(--text-main);
+  font-size: 18px;
+  line-height: 1.65;
 }
 
 .article-section__note {
@@ -182,18 +217,33 @@
 
 .note {
   /* Добавьте padding, левую границу, скругление и фон. */
+  padding-top: 18px;
+  padding-right: 20px;
+  padding-bottom: 18px;
+  padding-left: 20px;
+  border-left: 4px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
 }
 
 .note--accent {
   /* Измените цвет левой границы и фон через accent-переменные. */
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .note__title {
   /* Настройте margin и размер заголовка. */
+  margin-top: 0;
+  margin-bottom: 6px;
+  font-size: 16px;
+  font-weight: 700;
 }
 
 .note__text {
   /* Сбросьте margin и задайте приглушённый цвет. */
+  margin: 0;
+  color: var(--text-muted);
 }
 
 .inline-code {
@@ -212,6 +262,11 @@
     Добавьте внутренний отступ, тёмный фон, светлый текст,
     скругление и горизонтальную прокрутку на случай длинной строки.
   */
+  padding: 20px 24px;
+  overflow-x: auto;
+  border-radius: 20px;
+  color: var(--code-text);
+  background: var(--code-bg);
 }
 
 .code-example__code {
@@ -223,42 +278,83 @@
 
 .quote {
   /* Оформите цитату как тёмную карточку. */
+  padding-top: 28px;
+  padding-right: 32px;
+  padding-bottom: 28px;
+  padding-left: 32px;
+  border-radius: 24px;
+  color: var(--code-text);
+  background: var(--surface-strong);
 }
 
 .quote__text {
   /* Сбросьте верхний margin, настройте размер, жирность и цвет. */
+  margin-top: 0;
+  margin-bottom: 0;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+  color: var(--code-text);
 }
 
 .quote__text::before {
   /* Добавьте открывающую кавычку через content. */
+  content: "“";
 }
 
 .quote__text::after {
   /* Добавьте закрывающую кавычку через content. */
+  content: "”";
 }
 
 .quote__author {
   /* Сделайте подпись приглушённой и отмените курсив. */
+  display: block;
+  margin-top: 16px;
+  color: var(--text-muted);
+  font-style: normal;
 }
 
 .check-list {
   /* Добавьте padding, рамку, скругление и фон. */
+  padding-top: 28px;
+  padding-right: 32px;
+  padding-bottom: 28px;
+  padding-left: 32px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--surface);
 }
 
 .check-list__title {
   /* Настройте margin и размер заголовка. */
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
 }
 
 .check-list__items {
   /* Настройте внешние и внутренний левый отступы списка. */
+  margin-top: 0;
+  margin-right: 0;
+  margin-bottom: 8px;
+  margin-left: 0;
+  padding-left: 22px;
 }
 
 .check-list__item {
   /* Добавьте нижний отступ, цвет и line-height. */
+  margin-bottom: 10px;
+  color: var(--text-main);
+  line-height: 1.55;
 }
 
 .check-list__action {
   /* Добавьте небольшой отступ сверху. */
+  margin-top: 16px;
 }
 
 .button {
@@ -266,24 +362,41 @@
     Сделайте ссылку похожей на кнопку: inline-block, padding,
     border, border-radius, font-weight и отключите подчёркивание.
   */
+  display: inline-block;
+  padding: 12px 18px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
 }
 
 .button--accent {
   /* Используйте var(--accent) для фона и var(--accent-ink) для текста. */
+  color: var(--accent-ink);
+  background: var(--accent);
 }
 
 .button--accent:hover {
   /* Измените фон на var(--accent-strong). */
+  background: var(--accent-strong);
 }
 
 .button--accent:focus-visible {
   /* Добавьте заметный outline и outline-offset. */
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
 }
 
 .site-footer {
   /* Добавьте вертикальные отступы и светлый фон. */
+  padding-top: 28px;
+  padding-bottom: 28px;
+  background: var(--surface);
 }
 
 .site-footer__text {
   /* Сбросьте margin и задайте небольшой приглушённый текст. */
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 14px;
 }
