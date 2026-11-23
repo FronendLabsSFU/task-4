@@ -1,5 +1,10 @@
+/* 3 карточка выходила за контейнер.
+   было:  box-sizing: content-box;
+   при content-box width: 100% — только контент, а padding: 34px
+   и border: 3px прибавляются снаружи. Итог шире родителя.
+   border-box включает padding и border в width, карточка остаётся внутри. */
 * {
-  box-sizing: content-box;
+  box-sizing: border-box;
 }
 
 :root {
@@ -22,14 +27,23 @@
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
-  color: var(--danger);
+  /* 1 основной текст и заголовок были красными.
+     было:  color: var(--danger);
+     color наследуется у .repair-hero__title своего цвета нет,
+     поэтому он брал красный с body. Каскад выбирает победителя среди
+     правил на самом элементе; если своего color нет — работает наследование. */
+  color: var(--text-main);
   background: var(--page-bg);
   font-family: inherit;
   line-height: 1.6;
 }
 
 .repair-page__container {
-  width: 760px;
+  /* 2 на узком экране страница была шире viewport
+     было:  width: 760px;
+     фиксированные 760px не сжимаются. min() оставляет 760px
+     на широком экране и сужает блок на узком, с полями по 16px */
+  width: min(760px, calc(100% - 32px));
   margin-right: auto;
   margin-left: auto;
 }
@@ -83,8 +97,15 @@
   box-shadow: 0 24px 60px rgba(38, 42, 58, 0.1);
 }
 
+/* 5 у выделенной карточки была красная рамка.
+   было:  .resource-card.resource-card--featured { border-color: var(--danger); }
+   .resource-card.resource-card--featured = два класса = 0.2.0
+   .resource-card--featured               = один класс  = 0.1.0
+   Каскад сначала сравнивает специфичность, потом порядок в файле.
+   Более тяжёлое правило побеждало акцент ниже, даже стоя выше.
+   Правим победителя, а не повышаем вес модификатора. */
 .resource-card.resource-card--featured {
-  border-color: var(--danger);
+  border-color: var(--accent);
 }
 
 .resource-card--featured {
@@ -97,7 +118,11 @@
   height: 190px;
   margin-bottom: 24px;
   border-radius: 16px;
-  object-fit: fill;
+  /* 4 картинка была сплющена
+     было:  object-fit: fill;
+     fill растягивает картинку к width/height 190px и ломает
+     пропорции. cover сохраняет соотношение сторон и обрезает края. */
+  object-fit: cover;
 }
 
 .resource-card__badge {
@@ -122,12 +147,11 @@
 .resource-card__url {
   color: var(--accent);
   font-weight: 750;
-  white-space: nowrap;
-}
-
-.status-badge--featured {
-  color: #ffffff;
-  background: var(--accent);
+  /* 7 длинный URL создавал горизонтальный скролл.
+     было:  white-space: nowrap;
+     nowrap запрещает перенос, ссылка раздувает страницу.
+     anywhere ломает строку в любом месте */
+  overflow-wrap: anywhere;
 }
 
 .status-badge {
@@ -142,6 +166,18 @@
   text-transform: uppercase;
 }
 
+/* 6 модификатор бейджа не побеждал базу
+   было: .status-badge--featured стоял ВЫШЕ .status-badge
+   теперь модификатор идёт ПОСЛЕ базы (этот блок перенесён ниже)
+   поч: оба селектора — один класс, вес 0.1.0.
+   при равной специфичности побеждает то, что ниже в файле
+   (порядок источника). База перебивала color: #ffffff и
+   background: var(--accent) */
+.status-badge--featured {
+  color: #ffffff;
+  background: var(--accent);
+}
+
 .notice {
   padding: 20px 22px;
   border: 1px solid var(--border);
@@ -154,12 +190,18 @@
   background: var(--danger-soft);
 }
 
-.notice__text--important {
-  color: var(--danger);
-  font-weight: 750;
-}
-
 .notice__text {
   margin: 0;
   color: var(--text-muted);
+}
+
+/* 6 модификатор важного сообщения не побеждал базу.
+   ыло: .notice__text--important стоял ВЫШЕ .notice__text
+   теперь модификатор идёт ПОСЛЕ базы (этот блок перенесён ниже)
+   поч: .notice__text--important и .notice__text равны по весу (0.1.0)
+   Нижнее правило выигрывает по порядку в коде, поэтому color: var(--danger)
+   теперь перекрывает color: var(--text-muted), а не наоборот */
+.notice__text--important {
+  color: var(--danger);
+  font-weight: 750;
 }
