@@ -1,0 +1,261 @@
+/*
+  Задание 4. Этап 1 — оформление страницы.
+
+  Базовые переменные и reset находятся в base.css.
+  Здесь пишите только стили блоков, элементов и модификаторов.
+  HTML менять не требуется.
+*/
+
+/* КОНТРОЛЬНАЯ ТОЧКА 1. Страница и первый экран */
+
+.layout-container {
+  /*
+    Ограничьте ширину: min(760px, calc(100% - 32px)).
+    Затем выровняйте контейнер по центру через внешние отступы.
+  */
+}
+
+.page__header {
+  /* Готовый пример внешней геометрии через элемент блока page. */
+  border-bottom: 1px solid var(--border);
+}
+
+.page__article {
+  /* Готовый микс: универсальный article не хранит внешние отступы страницы. */
+  padding-top: 52px;
+  padding-bottom: 72px;
+}
+
+.page__footer {
+  border-top: 1px solid var(--border);
+}
+
+.article-hero {
+  /*
+    Добавьте крупные внутренние отступы сверху и снизу.
+    Сделайте светлый фон. Можно использовать var(--surface) или градиент.
+  */
+}
+
+.article-hero__badge {
+  /* Добавьте нижний внешний отступ. */
+}
+
+.article-hero__title {
+  /*
+    Сбросьте margin, ограничьте длину строки и оформите главный заголовок.
+    Подсказка: font-size можно задать через clamp(52px, 10vw, 92px).
+  */
+}
+
+.article-hero__lead {
+  /*
+    Ограничьте ширину текста, добавьте верхний отступ,
+    задайте var(--text-muted), размер и line-height.
+  */
+}
+
+.article-hero__meta {
+  /* Добавьте отступ сверху. */
+}
+
+.badge {
+  /* Готовый самостоятельный блок из предыдущих заданий. */
+  display: inline-block;
+  padding: 7px 12px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.badge--accent {
+  /* Готовый модификатор блока badge. */
+  color: var(--accent-strong);
+  border-color: rgba(109, 71, 255, 0.24);
+  background: var(--accent-soft);
+}
+
+.article-meta__item {
+  /*
+    Сделайте метки строчно-блочными. Добавьте отступы, рамку,
+    скругление, фон и приглушённый цвет текста.
+  */
+}
+
+/* КОНТРОЛЬНАЯ ТОЧКА 2. Статья и компоненты */
+
+.article__cover {
+  /* Готовый микс для расположения блока article-cover внутри article. */
+  margin-top: 0;
+  margin-right: 0;
+  margin-bottom: 42px;
+  margin-left: 0;
+}
+
+.article__intro {
+  /* Оформите вводный абзац: размер 20–24px, жирность и line-height. */
+}
+
+.article__intro::first-letter {
+  /* Увеличьте первую букву и задайте цвет var(--accent). */
+}
+
+.article__section {
+  margin-top: 42px;
+}
+
+.article__quote {
+  margin-top: 48px;
+  margin-right: 0;
+  margin-bottom: 48px;
+  margin-left: 0;
+}
+
+.article__check-list {
+  margin-top: 52px;
+}
+
+.article-cover {
+  /*
+    Скройте выходящее содержимое, добавьте border, border-radius,
+    фон и лёгкую тень.
+  */
+}
+
+.article-cover__image {
+  /*
+    Сделайте изображение блочным, шириной 100%.
+    Ограничьте высоту и сохраните пропорции через object-fit.
+  */
+}
+
+.article-cover__caption {
+  /* Добавьте padding, верхнюю границу и приглушённый текст. */
+}
+
+.article-section__title {
+  /* Сбросьте верхний margin и оформите заголовок раздела. */
+}
+
+.article-section__text {
+  /* Сбросьте margin, задайте цвет, размер 18px и line-height. */
+}
+
+.article-section__note {
+  margin-top: 26px;
+}
+
+.article-section__code {
+  margin-top: 26px;
+}
+
+.note {
+  /* Добавьте padding, левую границу, скругление и фон. */
+}
+
+.note--accent {
+  /* Измените цвет левой границы и фон через accent-переменные. */
+}
+
+.note__title {
+  /* Настройте margin и размер заголовка. */
+}
+
+.note__text {
+  /* Сбросьте margin и задайте приглушённый цвет. */
+}
+
+.inline-code {
+  /* Готовый пример небольшого самостоятельного блока. */
+  padding: 2px 6px;
+  border-radius: 6px;
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 0.9em;
+  font-weight: 700;
+}
+
+.code-example {
+  /*
+    Добавьте внутренний отступ, тёмный фон, светлый текст,
+    скругление и горизонтальную прокрутку на случай длинной строки.
+  */
+}
+
+.code-example__code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre;
+}
+
+.quote {
+  /* Оформите цитату как тёмную карточку. */
+}
+
+.quote__text {
+  /* Сбросьте верхний margin, настройте размер, жирность и цвет. */
+}
+
+.quote__text::before {
+  /* Добавьте открывающую кавычку через content. */
+}
+
+.quote__text::after {
+  /* Добавьте закрывающую кавычку через content. */
+}
+
+.quote__author {
+  /* Сделайте подпись приглушённой и отмените курсив. */
+}
+
+.check-list {
+  /* Добавьте padding, рамку, скругление и фон. */
+}
+
+.check-list__title {
+  /* Настройте margin и размер заголовка. */
+}
+
+.check-list__items {
+  /* Настройте внешние и внутренний левый отступы списка. */
+}
+
+.check-list__item {
+  /* Добавьте нижний отступ, цвет и line-height. */
+}
+
+.check-list__action {
+  /* Добавьте небольшой отступ сверху. */
+}
+
+.button {
+  /*
+    Сделайте ссылку похожей на кнопку: inline-block, padding,
+    border, border-radius, font-weight и отключите подчёркивание.
+  */
+}
+
+.button--accent {
+  /* Используйте var(--accent) для фона и var(--accent-ink) для текста. */
+}
+
+.button--accent:hover {
+  /* Измените фон на var(--accent-strong). */
+}
+
+.button--accent:focus-visible {
+  /* Добавьте заметный outline и outline-offset. */
+}
+
+.site-footer {
+  /* Добавьте вертикальные отступы и светлый фон. */
+}
+
+.site-footer__text {
+  /* Сбросьте margin и задайте небольшой приглушённый текст. */
+}
